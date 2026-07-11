@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account — bookrecommendation.ai</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(120deg, #f7f8fa 0%, #eef7f1 45%, #eef1fb 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 14px 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .brand a {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111;
+            text-decoration: none;
+        }
+
+        .brand a span {
+            color: #14b8a6;
+        }
+
+        #authArea a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 500;
+            margin-left: 16px;
+        }
+
+        #authArea a:hover {
+            color: #111;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #0f766e;
+        }
+
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px 10px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 42px;
+            color: #111;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        .welcome-line {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #0f766e;
+            margin-bottom: 10px;
+        }
+
+        .stats-row {
+            max-width: 700px;
+            margin: 0 auto 10px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .stat-pill {
+            background: #fff;
+            border-radius: 14px;
+            padding: 14px 22px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .stat-pill .stat-number {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .stat-pill .stat-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* ---------- STATUS FILTER TABS ---------- */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            background: #e9e9ee;
+            padding: 6px;
+            border-radius: 999px;
+            width: fit-content;
+            margin: 30px auto 40px;
+        }
+
+        .filter-tabs button {
+            border: none;
+            background: transparent;
+            padding: 9px 20px;
+            border-radius: 999px;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #4b5563;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-tabs button.active {
+            background: #fff;
+            color: #0f766e;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ---------- SHELF GRID ---------- */
+        .shelf-section {
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+
+        .shelf-status {
+            text-align: center;
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .shelf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .shelf-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            text-align: left;
+        }
+
+        .shelf-card .status-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .status-pill.Want { background: #eef2ff; color: #4338ca; }
+        .status-pill.Reading { background: #fff7ed; color: #c2410c; }
+        .status-pill.Done { background: #f0fdf4; color: #15803d; }
+        .status-pill.Skip { background: #f3f4f6; color: #6b7280; }
+
+        .shelf-card .book-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 4px;
+        }
+
+        .shelf-card .book-author {
+            font-size: 14px;
+            color: #0f766e;
+            margin-bottom: 12px;
+        }
+
+        .shelf-card .book-desc {
+            font-size: 13.5px;
+            color: #374151;
+            line-height: 1.55;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .shelf-card .remove-btn {
+            width: 100%;
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            color: #b91c1c;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .shelf-card .remove-btn:hover {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 15px;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand">
+            <div class="logo">✨</div>
+            <a href="index.html">bookrecommendation<span>.ai</span></a>
+        </div>
+        <span id="authArea" style="display:flex; align-items:center; gap:16px;"></span>
+    </div>
+
+    <section class="hero">
+        <p class="welcome-line" id="welcomeLine"></p>
+        <h1>My Account</h1>
+        <p>Everything you've saved while browsing — want to read, currently reading, finished, and skipped.</p>
+    </section>
+
+    <div class="stats-row" id="statsRow"></div>
+
+    <div class="filter-tabs" id="filterTabs">
+        <button class="active" data-status="all">All</button>
+        <button data-status="Want">Want</button>
+        <button data-status="Reading">Reading</button>
+        <button data-status="Done">Done</button>
+        <button data-status="Skip">Skip</button>
+    </div>
+
+    <div class="shelf-section">
+        <p class="shelf-status" id="shelfStatus">Loading your shelf...</p>
+        <div class="shelf-grid" id="shelfGrid"></div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // This page requires a logged-in user
+        requireLogin();
+
+        const shelfStatus = document.getElementById("shelfStatus");
+        const shelfGrid = document.getElementById("shelfGrid");
+        const filterTabs = document.querySelectorAll("#filterTabs button");
+        const welcomeLine = document.getElementById("welcomeLine");
+        const statsRow = document.getElementById("statsRow");
+
+        // Greet the user by name right away using the cached session info
+        const currentUser = getStoredUser();
+        if (currentUser) {
+            welcomeLine.textContent = `Welcome back, ${currentUser.name}`;
+        }
+
+        let allItems = [];
+        let currentFilter = "all";
+
+        function renderStats() {
+            const counts = { Want: 0, Reading: 0, Done: 0, Skip: 0 };
+            allItems.forEach(item => {
+                if (counts[item.status] !== undefined) counts[item.status]++;
+            });
+
+            statsRow.innerHTML = `
+                <div class="stat-pill"><div class="stat-number">${allItems.length}</div><div class="stat-label">Total Saved</div></div>
+                <div class="stat-pill"><div class="stat-number">${counts.Want}</div><div class="stat-label">Want</div></div>
+                <div class="stat-pill"><div class="stat-number">${counts.Reading}</div><div class="stat-label">Reading</div></div>
+                <div class="stat-pill"><div class="stat-number">${counts.Done}</div><div class="stat-label">Done</div></div>
+            `;
+        }
+
+        function renderItems() {
+            shelfGrid.innerHTML = "";
+
+            const items = currentFilter === "all"
+                ? allItems
+                : allItems.filter(i => i.status === currentFilter);
+
+            if (!items.length) {
+                shelfStatus.textContent = currentFilter === "all"
+                    ? "Your shelf is empty. Go save some books from the homepage!"
+                    : `Nothing marked "${currentFilter}" yet.`;
+                return;
+            }
+
+            shelfStatus.textContent = `${items.length} book${items.length === 1 ? "" : "s"}`;
+
+            items.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "shelf-card";
+                card.innerHTML = `
+                    <span class="status-pill ${item.status}">${item.status}</span>
+                    <div class="book-title">${item.title}</div>
+                    <div class="book-author">by ${item.author}</div>
+                    <div class="book-desc">${item.description || "No description available."}</div>
+                    <button class="remove-btn" data-id="${item.id}">Remove from shelf</button>
+                `;
+
+                card.querySelector(".remove-btn").addEventListener("click", async () => {
+                    try {
+                        const res = await fetch(`${AUTH_API}/shelf/${item.id}`, {
+                            method: "DELETE",
+                            headers: { ...authHeader() }
+                        });
+                        if (res.ok) {
+                            allItems = allItems.filter(i => i.id !== item.id);
+                            renderStats();
+                            renderItems();
+                            updateShelfBadge();
+                        }
+                    } catch (err) {
+                        console.error("Failed to remove shelf item:", err);
+                    }
+                });
+
+                shelfGrid.appendChild(card);
+            });
+        }
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                filterTabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                currentFilter = tab.dataset.status;
+                renderItems();
+            });
+        });
+
+        async function loadShelf() {
+            try {
+                const res = await fetch(`${AUTH_API}/shelf`, {
+                    headers: { ...authHeader() }
+                });
+
+                if (res.status === 401) {
+                    // Token expired or invalid — send back to login
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                if (!res.ok) throw new Error("Server error");
+
+                allItems = await res.json();
+                renderStats();
+                renderItems();
+
+            } catch (err) {
+                shelfStatus.textContent = "Couldn't reach the server. Is app.py running?";
+                console.error(err);
+            }
+        }
+
+        loadShelf();
+    </script>
+
+</body>
+</html>

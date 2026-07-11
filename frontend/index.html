@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&#128214Book recommender</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(120deg, #f7f8fa 0%, #eef7f1 45%, #eef1fb 100%);
+            min-height: 100vh;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 14px 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .brand a {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111;
+            text-decoration: none;
+
+        }
+
+        .brand a span {
+            color: #14b8a6;
+        }
+
+        .navbar nav ul {
+            display: flex;
+            align-items: center;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .navbar nav ul li a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .navbar nav ul li a:hover {
+            color: #111;
+        }
+
+        #authArea a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        #authArea a:hover {
+            color: #111;
+        }
+
+        .badge {
+            background: #d1fae5;
+            color: #047857;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        /* ---------- HERO SECTION ---------- */
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 90px 20px 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.15;
+            background: linear-gradient(90deg, #0f766e, #1d4ed8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 26px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: #4b5563;
+            line-height: 1.6;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        /* ---------- TABS ---------- */
+        .tabs {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #e9e9ee;
+            padding: 6px;
+            border-radius: 999px;
+            margin: 40px auto 30px;
+        }
+
+        .tabs button {
+            border: none;
+            background: transparent;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #4b5563;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tabs button.active {
+            background: #fff;
+            color: #0f766e;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .tabs-wrap {
+            text-align: center;
+        }
+
+        /* ---------- SEARCH BOX ---------- */
+        .search-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .search-card textarea {
+            width: 100%;
+            min-height: 120px;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 17px;
+            color: #111;
+        }
+
+        .search-card textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        .search-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .get-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0f766e;
+            color: #fff;
+            border: none;
+            padding: 14px 26px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .get-btn:hover {
+            background: #0c5f58;
+        }
+
+        .get-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* ---------- SUGGESTIONS ---------- */
+        .suggestions {
+            max-width: 900px;
+            margin: 24px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .suggestions .try-label {
+            color: #9ca3af;
+            font-size: 15px;
+            margin-right: 4px;
+        }
+
+        .chip {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chip:hover {
+            border-color: #0f766e;
+            color: #0f766e;
+        }
+
+        /* ---------- RESULTS GRID ---------- */
+        .results {
+            max-width: 1100px;
+            margin: 50px auto 80px;
+            padding: 0 20px;
+        }
+
+        .results-status {
+            text-align: center;
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* ---------- BOOK CARD ---------- */
+        .book-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            text-align: left;
+            transition: transform 0.2s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .book-card .book-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .book-card .book-author {
+            font-size: 15px;
+            color: #0f766e;
+            margin-bottom: 16px;
+        }
+
+        .book-card .book-desc {
+            font-size: 14.5px;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .book-card hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 18px 0;
+        }
+
+        .book-card .why-heading {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f766e;
+            margin-bottom: 8px;
+        }
+
+        .book-card .why-text {
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .book-card .shelf-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #9ca3af;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .shelf-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .shelf-btn {
+            flex: 1;
+            min-width: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .shelf-btn:hover {
+            border-color: #0f766e;
+            color: #0f766e;
+        }
+
+        .shelf-btn.active {
+            background: #0f766e;
+            border-color: #0f766e;
+            color: #fff;
+        }
+
+        .book-card .buy-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            background: #f97316;
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px;
+            border-radius: 999px;
+            margin-top: 18px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .book-card .buy-btn:hover {
+            background: #ea6a0c;
+        }
+
+        .book-card .read-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            background: #fff;
+            color: #111;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 13px;
+            border-radius: 999px;
+            margin-top: 10px;
+            border: 1.5px solid #111;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .book-card .read-btn:hover {
+            background: #111;
+            color: #fff;
+        }
+        /* ---------- INFO SECTION ---------- */
+        .info-section {
+            max-width: 1100px;
+            margin: 70px auto 0;
+            padding: 0 20px;
+        }
+
+        .info-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-card h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 32px;
+            color: #111;
+            margin-bottom: 16px;
+        }
+
+        .info-card > p {
+            font-size: 16px;
+            color: #6b7280;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .info-box {
+            background: #f6f6f8;
+            border-radius: 14px;
+            padding: 26px;
+        }
+
+        .info-box h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 19px;
+            color: #111;
+            margin-bottom: 12px;
+        }
+
+        .info-box p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* ---------- HOW IT WORKS SECTION ---------- */
+        .how-it-works {
+            max-width: 1100px;
+            margin: 90px auto 0;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .how-it-works h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 38px;
+            color: #111;
+            margin-bottom: 50px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .step {
+            padding: 44px 36px;
+            text-align: left;
+            border-right: 1px solid #eee;
+        }
+
+        .step:last-child {
+            border-right: none;
+        }
+
+        .step-label {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #0f766e;
+            margin-bottom: 14px;
+        }
+
+        .step h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 21px;
+            color: #111;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .step {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            .step:last-child {
+                border-bottom: none;
+            }
+        }
+        /* ---------- FAQ SECTION ---------- */
+        .faq-section {
+            max-width: 900px;
+            margin: 90px auto 0;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .faq-section h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 38px;
+            color: #111;
+            margin-bottom: 40px;
+        }
+
+        .faq-list {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 22px 26px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #111;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .faq-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f0fdfa;
+            color: #0f766e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            transition: transform 0.25s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer p {
+            padding: 0 26px 24px;
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.65;
+        }
+        /* ---------- FOOTER ---------- */
+        .footer {
+            max-width: 1200px;
+            margin: 90px auto 0;
+            padding: 50px 20px 30px;
+        }
+
+        .footer-inner {
+            background: #fff;
+            border-radius: 20px;
+            padding: 44px 40px 26px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 32px;
+        }
+
+        .footer-col h4 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            color: #111;
+            margin-bottom: 16px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #0f766e;
+            text-decoration: none;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .footer-col a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 36px 0 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 13.5px;
+            color: #9ca3af;
+        }
+
+        .footer-bottom a {
+            color: #0f766e;
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            text-decoration: underline;
+        }
+        /* ---------- POPULAR GUIDES SECTION ---------- */
+        .guides-section {
+            max-width: 1200px;
+            margin: 90px auto 0;
+            padding: 0 20px;
+        }
+
+        .guides-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 26px;
+            flex-wrap: wrap;
+        }
+
+        .guides-header h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 30px;
+            color: #111;
+            margin-bottom: 8px;
+        }
+
+        .guides-header p {
+            font-size: 15px;
+            color: #6b7280;
+        }
+
+        .guides-header .browse-all {
+            color: #0f766e;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .guides-header .browse-all:hover {
+            text-decoration: underline;
+        }
+
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .guide-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            border: 1px solid #eceef0;
+            border-radius: 12px;
+            padding: 14px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .guide-card:hover {
+            border-color: #0f766e;
+            transform: translateY(-2px);
+        }
+
+        .guide-cover {
+            flex-shrink: 0;
+            width: 52px;
+            height: 76px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 700;
+            text-align: center;
+            color: #fff;
+            line-height: 1.2;
+            padding: 4px;
+        }
+
+        .guide-card span {
+            font-size: 15px;
+            font-weight: 600;
+            color: #111;
+            line-height: 1.35;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+      <ul>
+        <li>
+              <div class="brand">
+            <div class="logo">✨</div>
+            <a href="#">bookrecommendation<span>.ai</span></a>
+        </div>
+        </li>
+      </ul>
+
+        <nav>
+            <ul>
+                <li><a href="similarBooks.html">Similar Books</a></li>
+                <li><a href="bestbooks.html">Best Books</a></li>
+                <li><a href="authors.html">Authors</a></li>
+                <li><a href="#">Book Quiz</a></li>
+                <li><a href="myshelf.html">My Shelf <span class="badge" id="shelfCount" style="display:none;">0</span></a></li>
+                <li id="authArea" style="display:flex; align-items:center; gap:16px;"></li>
+            </ul>
+        </nav>
+    </div>
+
+    <section class="hero">
+        <h1>Free AI Book Recommendations</h1>
+        <p>Tell us a book you loved and our AI book recommender will suggest what to read next. Free, instant, and personalized.</p>
+    </section>
+
+    <div class="tabs-wrap">
+        <div class="tabs">
+            <button class="active" data-mode="similar">Similar Books</button>
+            <button data-mode="genre">By Genre</button>
+            <button data-mode="mood">By Mood</button>
+            <button data-mode="explore">Explore</button>
+        </div>
+    </div>
+
+    <div class="search-card">
+        <textarea id="queryInput" placeholder="which book have you enjoyed?"></textarea>
+        <div class="search-actions">
+            <button class="get-btn" id="recommendBtn">✨ Get recommendations</button>
+        </div>
+    </div>
+
+    <div class="suggestions" id="suggestionsBar">
+        <span class="try-label">Try:</span>
+    </div>
+
+    <!-- ---------- RESULTS SECTION ---------- -->
+    <div class="results" id="resultsSection" style="display: none;">
+        <p class="results-status" id="resultsStatus"></p>
+        <div class="results-grid" id="resultsGrid"></div>
+    </div>
+
+    <!-- ---------- INFO SECTION ---------- -->
+    <section class="info-section">
+        <div class="info-card">
+            <h2>AI Book Recommendation Generator</h2>
+            <p>Use our free AI book recommendation generator to find books based on your favorite reads, genres, moods, and reading goals.</p>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>What Should I Read Next?</h3>
+                    <p>Enter a book, author, genre, or mood and get personalized suggestions with clear reasons each recommendation fits your taste.</p>
+                </div>
+                <div class="info-box">
+                    <h3>How Our AI Book Recommender Works</h3>
+                    <p>The tool compares themes, pacing, tone, and reader intent so the results feel closer to human recommendations than a simple genre list.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- HOW IT WORKS SECTION ---------- -->
+    <section class="how-it-works">
+        <h2>How Our AI Book Recommender Works</h2>
+
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-label">STEP 1</div>
+                <h3>Tell us your interests</h3>
+                <p>Share your reading preferences, favorite genres, or books you've enjoyed.</p>
+            </div>
+            <div class="step">
+                <div class="step-label">STEP 2</div>
+                <h3>AI analyzes your taste</h3>
+                <p>Our model compares your preferences against thousands of books on themes, tone, and pacing.</p>
+            </div>
+            <div class="step">
+                <div class="step-label">STEP 3</div>
+                <h3>Get perfect matches</h3>
+                <p>Receive personalized recommendations with an explanation of why each book fits.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ---------- POPULAR GUIDES SECTION ---------- -->
+    <section class="guides-section">
+        <div class="guides-header">
+            <div>
+                <h2>Popular Similar Book Guides</h2>
+                <p>Start with reader favorites and explore books with a similar feel.</p>
+            </div>
+            <a class="browse-all" href="#">Browse all guides →</a>
+        </div>
+
+        <div class="guides-grid">
+            <a class="guide-card" href="similarbooks.html?title=Atomic%20Habits">
+                <div class="guide-cover" style="background:#e8ddc7; color:#3a2f1e;">Atomic Habits</div>
+                <span>Books like Atomic Habits</span>
+            </a>
+            <a class="guide-card" href="similarbooks.html?title=The%20Seven%20Husbands%20of%20Evelyn%20Hugo">
+                <div class="guide-cover" style="background:#1f3d2b;">Evelyn Hugo</div>
+                <span>Books like The Seven Husbands of Evelyn Hugo</span>
+            </a>
+            <a class="guide-card" href="similarbooks.html?title=Dune">
+                <div class="guide-cover" style="background:#151515;">Dune</div>
+                <span>Books like Dune</span>
+            </a>
+            <a class="guide-card" href="similarbooks.html?title=Zero%20to%20One">
+                <div class="guide-cover" style="background:#4a6fa5;">Zero to One</div>
+                <span>Books like Zero to One</span>
+            </a>
+            <a class="guide-card" href="similarbooks.html?title=The%20Silent%20Patient">
+                <div class="guide-cover" style="background:#2c8c99;">Silent Patient</div>
+                <span>Books like The Silent Patient</span>
+            </a>
+            <a class="guide-card" href="similarbooks.html?title=Deep%20Work">
+                <div class="guide-cover" style="background:#f0c419; color:#2b2200;">Deep Work</div>
+                <span>Books like Deep Work</span>
+            </a>
+            <a class="guide-card" href="similarbooks.html?title=Beach%20Read">
+                <div class="guide-cover" style="background:#f2b134; color:#3a2200;">Beach Read</div>
+                <span>Books like Beach Read</span>
+            </a>
+            <a class="guide-card" href="similarbooks.html?title=Project%20Hail%20Mary">
+                <div class="guide-cover" style="background:#111; color:#fff;">Hail Mary</div>
+                <span>Books like Project Hail Mary</span>
+            </a>
+            <a class="guide-card" href="similarbooks.html?title=The%20Lean%20Startup">
+                <div class="guide-cover" style="background:#2f6fb3;">Lean Startup</div>
+                <span>Books like The Lean Startup</span>
+            </a>
+            <a class="guide-card" href="similarbooks.html?title=The%20Midnight%20Library">
+                <div class="guide-cover" style="background:#1a1a2e;">Midnight Library</div>
+                <span>Books like The Midnight Library</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ---------- FAQ SECTION ---------- -->
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-list" id="faqList">
+            <div class="faq-item">
+                <button class="faq-question">
+                    How does AI book recommendation work?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Our AI analyzes the themes, writing style, and mood of books you've enjoyed, then matches them against thousands of titles to surface books you're likely to love. Just tell us one book you liked and we'll recommend 10 similar reads.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Is BookRecommendation.ai free to use?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Yes, completely free. Simply enter a book you love and get instant personalized recommendations.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    What genres does BookRecommendation.ai support?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>We support all major genres including literary fiction, sci-fi, fantasy, mystery, thriller, romance, non-fiction, self-help, biography, history, and more.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How accurate are the AI book recommendations?
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Our AI goes beyond simple genre matching. It analyzes narrative structure, pacing, themes, and emotional tone to find books that genuinely feel like the ones you already love.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="auth.js"></script>
+    <script>
+        // Gate this page behind login — bounce straight to login.html if
+        // there's no active session.
+        requireLogin();
+
+        const API_URL = "http://localhost:5000/api/recommend";
+
+        const queryInput = document.getElementById("queryInput");
+        const recommendBtn = document.getElementById("recommendBtn");
+        const resultsSection = document.getElementById("resultsSection");
+        const resultsStatus = document.getElementById("resultsStatus");
+        const resultsGrid = document.getElementById("resultsGrid");
+        const suggestionsBar = document.getElementById("suggestionsBar");
+        const tabButtons = document.querySelectorAll(".tabs button");
+
+        // ---------- Tab configuration ----------
+        // Each tab controls: what the textarea/button say, which example chips
+        // show up under the search box, and how we phrase the loading/result
+        // status messages. The "mode" is sent to the backend so it knows
+        // whether to search by similarity, genre, mood, or explore.
+        const TAB_CONFIG = {
+            similar: {
+                placeholder: "which book have you enjoyed?",
+                buttonText: "✨ Get recommendations",
+                requireQuery: true,
+                emptyWarning: "Tell us a book you've enjoyed first.",
+                loadingText: "Finding books for you...",
+                resultsLabel: (q) => `Recommendations based on "${q}"`,
+                chips: [
+                    'I loved "Project Hail Mary" by Andy Weir',
+                    'Books like "The Seven Husbands of Evelyn Hugo"',
+                    "I couldn't put down \"Gone Girl\"",
+                    'Something like "The Night Circus" with magical atmosphere'
+                ]
+            },
+            genre: {
+                placeholder: "which genre are you in the mood for? e.g. epic fantasy, cozy mystery, hard sci-fi...",
+                buttonText: "✨ Find genre picks",
+                requireQuery: true,
+                emptyWarning: "Tell us a genre you're interested in first.",
+                loadingText: "Browsing that genre...",
+                resultsLabel: (q) => `Books in "${q}"`,
+                chips: [
+                    "Epic fantasy",
+                    "Psychological thriller",
+                    "Historical romance",
+                    "Hard science fiction"
+                ]
+            },
+            mood: {
+                placeholder: "what kind of experience are you looking for? e.g. cozy and comforting, dark and twisty, laugh-out-loud funny...",
+                buttonText: "✨ Match my mood",
+                requireQuery: true,
+                emptyWarning: "Describe the mood or experience you want first.",
+                loadingText: "Matching that mood...",
+                resultsLabel: (q) => `Books that feel like "${q}"`,
+                chips: [
+                    "Cozy and comforting, like a warm cup of tea",
+                    "Dark, twisty, and impossible to put down",
+                    "Laugh-out-loud funny",
+                    "Emotional and healing after a hard year"
+                ]
+            },
+            explore: {
+                placeholder: "type a topic to explore, or leave this blank and hit Explore for a surprise",
+                buttonText: "✨ Surprise me",
+                requireQuery: false,
+                emptyWarning: "",
+                loadingText: "Digging up something interesting...",
+                resultsLabel: (q) => (q ? `Exploring "${q}"` : "Handpicked for exploring something new"),
+                chips: [
+                    "Space exploration",
+                    "Ancient civilizations",
+                    "True crime",
+                    "Books in translation"
+                ]
+            }
+        };
+
+        let currentMode = "similar";
+
+        function renderChips(mode) {
+            // Remove old chip buttons but keep the "Try:" label
+            suggestionsBar.querySelectorAll(".chip").forEach(chip => chip.remove());
+
+            TAB_CONFIG[mode].chips.forEach(text => {
+                const chip = document.createElement("button");
+                chip.className = "chip";
+                chip.textContent = text;
+                chip.addEventListener("click", () => {
+                    queryInput.value = text;
+                    queryInput.focus();
+                });
+                suggestionsBar.appendChild(chip);
+            });
+        }
+
+        function applyTabConfig(mode) {
+            const cfg = TAB_CONFIG[mode];
+            queryInput.placeholder = cfg.placeholder;
+            recommendBtn.textContent = cfg.buttonText;
+            renderChips(mode);
+        }
+
+        tabButtons.forEach(tab => {
+            tab.addEventListener("click", () => {
+                tabButtons.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                currentMode = tab.dataset.mode;
+                applyTabConfig(currentMode);
+            });
+        });
+
+        // Set up the initial (Similar Books) tab state on page load
+        applyTabConfig(currentMode);
+
+        // FAQ accordion
+        document.querySelectorAll(".faq-item").forEach(item => {
+            const question = item.querySelector(".faq-question");
+            const answer = item.querySelector(".faq-answer");
+
+            question.addEventListener("click", () => {
+                const isOpen = item.classList.contains("open");
+
+                // Close all other items
+                document.querySelectorAll(".faq-item").forEach(other => {
+                    other.classList.remove("open");
+                    other.querySelector(".faq-answer").style.maxHeight = null;
+                });
+
+                // Open this one if it wasn't already open
+                if (!isOpen) {
+                    item.classList.add("open");
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                }
+            });
+        });
+
+        recommendBtn.addEventListener("click", async () => {
+            const cfg = TAB_CONFIG[currentMode];
+            const query = queryInput.value.trim();
+
+            if (!query && cfg.requireQuery) {
+                resultsSection.style.display = "block";
+                resultsStatus.textContent = cfg.emptyWarning;
+                resultsGrid.innerHTML = "";
+                queryInput.focus();
+                return;
+            }
+
+            resultsSection.style.display = "block";
+            resultsGrid.innerHTML = "";
+            resultsStatus.textContent = cfg.loadingText;
+            recommendBtn.disabled = true;
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query, mode: currentMode })
+                });
+
+                if (!res.ok) throw new Error("Server error");
+
+                const books = await res.json();
+
+                if (!books.length) {
+                    resultsStatus.textContent = "No matches found. Try a different book, genre, or mood.";
+                    return;
+                }
+
+                resultsStatus.textContent = cfg.resultsLabel(query);
+                books.forEach(book => {
+                    const card = document.createElement("div");
+                    card.className = "book-card";
+
+                    const amazonUrl = "https://www.amazon.com/s?k=" +
+                        encodeURIComponent(book.title + " " + book.author);
+                    const readOnlineUrl = "https://www.google.com/search?q=" +
+                        encodeURIComponent("read " + book.title + " " + book.author + " online");
+
+                    const description = book.description || "No description available.";
+                    const reason = book.reason || `Recommended based on similarity to "${query}".`;
+
+                    card.innerHTML = `
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">by ${book.author}</div>
+
+                        <div class="book-desc">${description}</div>
+
+                        <hr>
+
+                        <div class="why-heading">Why we recommend this</div>
+                        <div class="why-text">${reason}</div>
+
+                        <hr>
+
+                        <div class="shelf-label">Save to shelf</div>
+                        <div class="shelf-actions">
+                            <button class="shelf-btn" data-status="Want">Want</button>
+                            <button class="shelf-btn" data-status="Reading">Reading</button>
+                            <button class="shelf-btn" data-status="Done">Done</button>
+                            <button class="shelf-btn" data-status="Skip">Skip</button>
+                        </div>
+
+                        <a class="buy-btn" href="${amazonUrl}" target="_blank" rel="noopener">Buy on Amazon</a>
+                        <a class="read-btn" href="${readOnlineUrl}" target="_blank" rel="noopener">Read Online</a>
+                    `;
+
+                    // Save the clicked status to the user's shelf (requires login)
+                    card.querySelectorAll(".shelf-btn").forEach(btn => {
+                        btn.addEventListener("click", async () => {
+                            if (!getStoredUser()) {
+                                window.location.href = "login.html";
+                                return;
+                            }
+
+                            card.querySelectorAll(".shelf-btn").forEach(b => b.classList.remove("active"));
+                            btn.classList.add("active");
+
+                            try {
+                                const shelfRes = await fetch(`${AUTH_API}/shelf`, {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                        ...authHeader()
+                                    },
+                                    body: JSON.stringify({
+                                        title: book.title,
+                                        author: book.author,
+                                        cover: book.cover || "",
+                                        description: description,
+                                        status: btn.dataset.status
+                                    })
+                                });
+                                if (!shelfRes.ok) {
+                                    console.error("Failed to save shelf status:", await shelfRes.text());
+                                }
+                            } catch (err) {
+                                console.error("Failed to save shelf status:", err);
+                            }
+                        });
+                    });
+
+                    resultsGrid.appendChild(card);
+                });
+
+            } catch (err) {
+                resultsStatus.textContent = "Couldn't reach the recommendation server. Is it running?";
+                console.error(err);
+            } finally {
+                recommendBtn.disabled = false;
+            }
+        });
+
+        // Allow Enter (without Shift) to submit
+        queryInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                recommendBtn.click();
+            }
+        });
+    </script>
+
+    <!-- ---------- FOOTER ---------- -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Browse Books</h4>
+                    <a href="#">Book Recommendations →</a>
+                    <a href="#">Browse All Book Recommendations →</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explore Categories</h4>
+                    <a href="#">Browse Best Books by Category →</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Browse by Author</h4>
+                    <a href="#">Find Books by Your Favorite Authors →</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>AI Tools</h4>
+                    <a href="#">Book Quiz →</a>
+                    <a href="#">Books Like TV Shows →</a>
+                    <a href="#">Book Club Picker →</a>
+                    <a href="#">Books by Mood →</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Get Personalized Recommendations</h4>
+                    <p>Use our AI-powered tool above to get custom book suggestions tailored to your interests.</p>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                As an Amazon Associate, we earn from qualifying purchases. This helps support our free book recommendation service. · <a href="#">About &amp; methodology</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Books — bookrecommendation.ai</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(120deg, #f7f8fa 0%, #eef7f1 45%, #eef1fb 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 14px 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .brand a {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111;
+            text-decoration: none;
+        }
+
+        .brand a span {
+            color: #14b8a6;
+        }
+
+        #authArea a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 500;
+            margin-left: 16px;
+        }
+
+        #authArea a:hover {
+            color: #111;
+        }
+
+        .hero {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 70px 20px 10px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 44px;
+            color: #111;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        /* ---------- CATEGORY JUMP LINKS ---------- */
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 900px;
+            margin: 34px auto 0;
+            padding: 0 20px;
+        }
+
+        .category-nav a {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #374151;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .category-nav a:hover {
+            border-color: #0f766e;
+            color: #0f766e;
+        }
+
+        /* ---------- CATEGORY SECTIONS ---------- */
+        .category-section {
+            max-width: 1100px;
+            margin: 60px auto 0;
+            padding: 0 20px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .category-header h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 26px;
+            color: #111;
+        }
+
+        .category-status {
+            font-size: 13.5px;
+            color: #9ca3af;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .book-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            transition: transform 0.2s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .book-card .book-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 3px;
+        }
+
+        .book-card .book-author {
+            font-size: 13px;
+            color: #0f766e;
+            margin-bottom: 10px;
+        }
+
+        .book-card .book-desc {
+            font-size: 12.5px;
+            color: #374151;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .placeholder-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            color: #d1d5db;
+            font-size: 13px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand">
+            <div class="logo">✨</div>
+            <a href="index.html">bookrecommendation<span>.ai</span></a>
+        </div>
+        <span id="authArea" style="display:flex; align-items:center; gap:16px;"></span>
+    </div>
+
+    <section class="hero">
+        <h1>Best Books</h1>
+        <p>Popular picks across genres, updated straight from Open Library.</p>
+    </section>
+
+    <nav class="category-nav" id="categoryNav"></nav>
+
+    <div id="categorySections"></div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Each entry: a display name + the genre term we search for.
+        const CATEGORIES = [
+            { id: "fiction", label: "Fiction", query: "fiction" },
+            { id: "fantasy", label: "Fantasy", query: "fantasy" },
+            { id: "mystery", label: "Mystery & Thriller", query: "mystery" },
+            { id: "romance", label: "Romance", query: "romance" },
+            { id: "science", label: "Science", query: "science" },
+            { id: "biography", label: "Biography", query: "biography" },
+        ];
+
+        const categoryNav = document.getElementById("categoryNav");
+        const categorySections = document.getElementById("categorySections");
+
+        // Build the jump-nav and empty section shells first, so the page
+        // has structure immediately while each category's books load in.
+        CATEGORIES.forEach(cat => {
+            const navLink = document.createElement("a");
+            navLink.href = `#${cat.id}`;
+            navLink.textContent = cat.label;
+            categoryNav.appendChild(navLink);
+
+            const section = document.createElement("section");
+            section.className = "category-section";
+            section.id = cat.id;
+            section.innerHTML = `
+                <div class="category-header">
+                    <h2>${cat.label}</h2>
+                    <span class="category-status" id="status-${cat.id}">Loading...</span>
+                </div>
+                <div class="category-grid" id="grid-${cat.id}">
+                    <div class="placeholder-card">...</div>
+                    <div class="placeholder-card">...</div>
+                    <div class="placeholder-card">...</div>
+                </div>
+            `;
+            categorySections.appendChild(section);
+        });
+
+        async function loadCategory(cat) {
+            const statusEl = document.getElementById(`status-${cat.id}`);
+            const gridEl = document.getElementById(`grid-${cat.id}`);
+
+            try {
+                const res = await fetch(`${AUTH_API}/recommend`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query: cat.query, mode: "genre" })
+                });
+
+                if (!res.ok) throw new Error("Server error");
+
+                const books = await res.json();
+                gridEl.innerHTML = "";
+
+                if (!books.length) {
+                    statusEl.textContent = "No results right now";
+                    return;
+                }
+
+                statusEl.textContent = `${books.length} picks`;
+
+                books.forEach(book => {
+                    const card = document.createElement("div");
+                    card.className = "book-card";
+                    card.innerHTML = `
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">by ${book.author}</div>
+                        <div class="book-desc">${book.description || "No description available."}</div>
+                    `;
+                    gridEl.appendChild(card);
+                });
+
+            } catch (err) {
+                statusEl.textContent = "Couldn't load this category";
+                gridEl.innerHTML = "";
+                console.error(err);
+            }
+        }
+
+        // Load every category's books in parallel
+        CATEGORIES.forEach(cat => loadCategory(cat));
+    </script>
+
+</body>
+</html>

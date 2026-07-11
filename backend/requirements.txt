@@ -1,0 +1,7 @@
+Flask
+Flask-Cors
+requests
+pandas
+scikit-learn
+PyJWT
+psycopg2-binary

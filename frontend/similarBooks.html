@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Similar Books</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(120deg, #f7f8fa 0%, #eef7f1 45%, #eef1fb 100%);
+            min-height: 100vh;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .navbar {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 14px 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .brand a {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111;
+            text-decoration: none;
+        }
+
+        .brand a span {
+            color: #14b8a6;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-link:hover {
+            color: #0f766e;
+        }
+
+        #authArea a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        #authArea a:hover {
+            color: #111;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 70px 20px 20px;
+            text-align: center;
+        }
+
+        .hero .eyebrow {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #0f766e;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #111;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 .book-name {
+            background: linear-gradient(90deg, #0f766e, #1d4ed8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #4b5563;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ---------- RESULTS GRID (same as main page) ---------- */
+        .results {
+            max-width: 1100px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+        }
+
+        .results-status {
+            text-align: center;
+            color: #6b7280;
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        .book-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            text-align: left;
+            transition: transform 0.2s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .book-card .book-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .book-card .book-author {
+            font-size: 15px;
+            color: #0f766e;
+            margin-bottom: 16px;
+        }
+
+        .book-card .book-desc {
+            font-size: 14.5px;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .book-card hr {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 18px 0;
+        }
+
+        .book-card .why-heading {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f766e;
+            margin-bottom: 8px;
+        }
+
+        .book-card .why-text {
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .book-card .shelf-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #9ca3af;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .shelf-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .shelf-btn {
+            flex: 1;
+            min-width: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            padding: 8px 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .shelf-btn:hover {
+            border-color: #0f766e;
+            color: #0f766e;
+        }
+
+        .shelf-btn.active {
+            background: #0f766e;
+            border-color: #0f766e;
+            color: #fff;
+        }
+
+        .book-card .buy-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            background: #f97316;
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px;
+            border-radius: 999px;
+            margin-top: 18px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .book-card .buy-btn:hover {
+            background: #ea6a0c;
+        }
+
+        .book-card .read-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            background: #fff;
+            color: #111;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 13px;
+            border-radius: 999px;
+            margin-top: 10px;
+            border: 1.5px solid #111;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .book-card .read-btn:hover {
+            background: #111;
+            color: #fff;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            max-width: 1200px;
+            margin: 90px auto 0;
+            padding: 50px 20px 30px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 13.5px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand">
+            <div class="logo">✨</div>
+            <a href="index.html">bookrecommendation<span>.ai</span></a>
+        </div>
+        <div style="display:flex; align-items:center; gap:24px;">
+            <a class="back-link" href="index.html">← Back to search</a>
+            <span id="authArea" style="display:flex; align-items:center; gap:16px;"></span>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="eyebrow">Similar Book Guide</div>
+        <h1>Books like <span class="book-name" id="seedTitle">...</span></h1>
+        <p>Here's what to read next if you enjoyed this book, with a quick note on why each pick fits.</p>
+    </section>
+
+    <div class="results" id="resultsSection">
+        <p class="results-status" id="resultsStatus">Finding similar books...</p>
+        <div class="results-grid" id="resultsGrid"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            As an Amazon Associate, we earn from qualifying purchases. · <a href="index.html">Back to bookrecommendation.ai</a>
+        </div>
+    </footer>
+
+    <script>
+        const API_URL = "http://localhost:5000/api/recommend";
+
+        const seedTitleEl = document.getElementById("seedTitle");
+        const resultsStatus = document.getElementById("resultsStatus");
+        const resultsGrid = document.getElementById("resultsGrid");
+
+        // Read the book title out of the URL, e.g. similarbooks.html?title=Dune
+        const params = new URLSearchParams(window.location.search);
+        const seedTitle = (params.get("title") || "").trim();
+
+        seedTitleEl.textContent = seedTitle || "this book";
+        document.title = seedTitle ? `Books like ${seedTitle}` : "Similar Books";
+
+        async function loadSimilarBooks() {
+            if (!seedTitle) {
+                resultsStatus.textContent = "No book was specified. Go back and pick one from the guides list.";
+                return;
+            }
+
+            resultsStatus.textContent = `Finding books similar to "${seedTitle}"...`;
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ query: seedTitle, mode: "similar" })
+                });
+
+                if (!res.ok) throw new Error("Server error");
+
+                const books = await res.json();
+
+                if (!books.length) {
+                    resultsStatus.textContent = `No similar books found for "${seedTitle}".`;
+                    return;
+                }
+
+                resultsStatus.textContent = `Recommendations based on "${seedTitle}"`;
+
+                books.forEach(book => {
+                    const card = document.createElement("div");
+                    card.className = "book-card";
+
+                    const amazonUrl = "https://www.amazon.com/s?k=" +
+                        encodeURIComponent(book.title + " " + book.author);
+                    const readOnlineUrl = "https://www.google.com/search?q=" +
+                        encodeURIComponent("read " + book.title + " " + book.author + " online");
+
+                    const description = book.description || "No description available.";
+                    const reason = book.reason || `Recommended based on similarity to "${seedTitle}".`;
+
+                    card.innerHTML = `
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">by ${book.author}</div>
+
+                        <div class="book-desc">${description}</div>
+
+                        <hr>
+
+                        <div class="why-heading">Why you should read this</div>
+                        <div class="why-text">${reason}</div>
+
+                        <hr>
+
+                        <div class="shelf-label">Save to shelf</div>
+                        <div class="shelf-actions">
+                            <button class="shelf-btn" data-status="Want">Want</button>
+                            <button class="shelf-btn" data-status="Reading">Reading</button>
+                            <button class="shelf-btn" data-status="Done">Done</button>
+                            <button class="shelf-btn" data-status="Skip">Skip</button>
+                        </div>
+
+                        <a class="buy-btn" href="${amazonUrl}" target="_blank" rel="noopener">Buy on Amazon</a>
+                        <a class="read-btn" href="${readOnlineUrl}" target="_blank" rel="noopener">Read Online</a>
+                    `;
+
+                    card.querySelectorAll(".shelf-btn").forEach(btn => {
+                        btn.addEventListener("click", async () => {
+                            if (!getStoredUser()) {
+                                window.location.href = "login.html";
+                                return;
+                            }
+
+                            card.querySelectorAll(".shelf-btn").forEach(b => b.classList.remove("active"));
+                            btn.classList.add("active");
+
+                            try {
+                                const shelfRes = await fetch(`${AUTH_API}/shelf`, {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                        ...authHeader()
+                                    },
+                                    body: JSON.stringify({
+                                        title: book.title,
+                                        author: book.author,
+                                        cover: book.cover || "",
+                                        description: description,
+                                        status: btn.dataset.status
+                                    })
+                                });
+                                if (!shelfRes.ok) {
+                                    console.error("Failed to save shelf status:", await shelfRes.text());
+                                }
+                            } catch (err) {
+                                console.error("Failed to save shelf status:", err);
+                            }
+                        });
+                    });
+
+                    resultsGrid.appendChild(card);
+                });
+
+            } catch (err) {
+                resultsStatus.textContent = "Couldn't reach the recommendation server. Is it running?";
+                console.error(err);
+            }
+        }
+
+        loadSimilarBooks();
+    </script>
+    <script src="auth.js"></script>
+
+</body>
+</html>
